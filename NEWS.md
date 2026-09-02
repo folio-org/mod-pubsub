@@ -1,3 +1,6 @@
+## v2.16.4 (in progress)
+* [MODPUBSUB-362](https://folio-org.atlassian.net/browse/MODPUBSUB-362), [MODPUBSUB-354](https://folio-org.atlassian.net/browse/MODPUBSUB-354) Fix silent event delivery stalls and lost events
+
 ## 2026-01-08 v2.16.3
 * [MODPUBSUB-336](https://folio-org.atlassian.net/browse/MODPUBSUB-336) Update to Vertx 4.5.23 and RMB 35.4.2
 
