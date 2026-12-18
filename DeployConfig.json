@@ -1,0 +1,244 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline of 3 standalone tenants and 11 consortia tenants. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "mod-pubsub configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "1024",
+        "description": "CPU request/limit for the mod-pubsub container"
+      },
+      {
+        "name": "memory",
+        "value": "1536",
+        "description": "Memory hard limit for the mod-pubsub container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "1440",
+        "description": "Memory reservation (soft limit) for the mod-pubsub container in MiB"
+      }
+    ],
+    "java": [
+      {
+        "name": "xmx",
+        "value": "922m",
+        "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "512m",
+        "description": "Maximum Java metaspace size"
+      },
+      {
+        "name": "MetaspaceSize",
+        "value": "88m",
+        "description": "Initial Java metaspace size"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "mod-pubsub supports horizontal scaling. Event delivery is driven by Kafka consumer groups, so multiple instances share the processing of events."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for mod-pubsub API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0 -XX:+HeapDumpOnOutOfMemoryError",
+        "description": "Additional JVM options applied to the mod-pubsub process. An explicit -Xmx (see java.xmx) takes precedence over -XX:MaxRAMPercentage.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "DB_HOST",
+        "value": null,
+        "description": "PostgreSQL host used by the module.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_PORT",
+        "value": "5432",
+        "description": "PostgreSQL port used by the module.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_DATABASE",
+        "value": null,
+        "description": "PostgreSQL database name used by the module.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_USERNAME",
+        "value": null,
+        "description": "PostgreSQL user name used by the module.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_PASSWORD",
+        "value": null,
+        "description": "PostgreSQL password used by the module.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_MAXPOOLSIZE",
+        "value": "5",
+        "description": "Maximum number of connections in the PostgreSQL connection pool.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_QUERYTIMEOUT",
+        "value": "60000",
+        "description": "PostgreSQL query timeout in milliseconds.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_CHARSET",
+        "value": "UTF-8",
+        "description": "Character set used for the PostgreSQL connection.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_HOST",
+        "value": null,
+        "description": "Kafka broker host used by the module's event consumers and producers.",
+        "type": "KAFKA",
+        "essential": true
+      },
+      {
+        "name": "KAFKA_PORT",
+        "value": "9092",
+        "description": "Kafka broker port used by the module's event consumers and producers.",
+        "type": "KAFKA",
+        "essential": true
+      },
+      {
+        "name": "OKAPI_URL",
+        "value": null,
+        "description": "Okapi base URL used for outbound calls made while delivering events to subscribers.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "ENV",
+        "value": "folio",
+        "description": "Logical deployment name used as the prefix in Kafka topic names and consumer groups. Must be unique per environment when a Kafka installation is shared.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "REPLICATION_FACTOR",
+        "value": "1",
+        "description": "Kafka topic replication factor used when the module creates topics.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "NUMBER_OF_PARTITIONS",
+        "value": "1",
+        "description": "Number of partitions used when the module creates Kafka topics.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "MAX_REQUEST_SIZE",
+        "value": "1048576",
+        "description": "Maximum Kafka producer request size in bytes.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_PRODUCER_TENANT_COLLECTION",
+        "value": null,
+        "description": "Optional tenant collection qualifier for Kafka topics. Must match the regex [A-Z][A-Z0-9]{0,30}.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_NAME",
+        "value": null,
+        "description": "System user name used to deliver events to subscribers. The module fails at startup if it is not provided.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "System user password used to deliver events to subscribers. The module fails at startup if it is not provided.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_CREATE",
+        "value": true,
+        "description": "Creates the system user if it does not exist.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "DELIVERY_RETRY_NUMBER",
+        "value": "5",
+        "description": "Number of delivery retries per subscriber after the initial attempt.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "DELIVERY_RETRY_DELAY_MS",
+        "value": "1000",
+        "description": "Pause before each delivery retry, in milliseconds.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "HTTP_RESPONSE_TIMEOUT_MS",
+        "value": "60000",
+        "description": "How long an outbound delivery request may go without producing data before it fails, in milliseconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "HTTP_POOL_WAIT_TIMEOUT_MS",
+        "value": "10000",
+        "description": "How long an outbound request may wait for a pooled connection before it fails, in milliseconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "HTTP_IDLE_TIMEOUT_SECONDS",
+        "value": "60",
+        "description": "Idle pooled HTTP connections are closed after this many seconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "HTTP_MAX_POOL_SIZE",
+        "value": "100",
+        "description": "Maximum number of outbound HTTP/1.1 connections per host.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "HTTP_MAX_WAIT_QUEUE_SIZE",
+        "value": "1000",
+        "description": "Maximum number of outbound requests queued for a connection; further requests fail immediately.",
+        "type": "CONFIG",
+        "essential": false
+      }
+    ]
+  }
+}

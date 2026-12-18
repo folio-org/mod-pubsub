@@ -1,4 +1,5 @@
 ## 2.18.0 (in progress)
+* [MODPUBSUB-351](https://folio-org.atlassian.net/browse/MODPUBSUB-351) Add DeployConfig.json (ADR-0013 Configuration Management)
 * [MODPUBSUB-354](https://folio-org.atlassian.net/browse/MODPUBSUB-354) Fix silent event delivery stalls and lost events
 * [MODPUBSUB-357](https://folio-org.atlassian.net/browse/MODPUBSUB-357) Upgrade to Vertx 5.2.3, RMB 36.0.2 fixing vulns
 
